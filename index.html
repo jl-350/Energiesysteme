@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3d6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FKS Lernen</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --text:#16202b; --muted:#5f6b7a; --line:#dde3ea;
+  --accent:#0f5fae; --accent-soft:#e3eefa; --ok:#1f8a4c; --ok-soft:#e2f4ea;
+  --bad:#c0392b; --bad-soft:#fbe7e4; --warn:#b7791f; --warn-soft:#fdf1dc;
+  --radius:14px; --shadow:0 1px 2px rgba(16,32,48,.06),0 4px 14px rgba(16,32,48,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e141b;--card:#18212b;--text:#e6edf3;--muted:#93a1b0;--line:#2a3542;
+  --accent:#5aa2ec;--accent-soft:#1a2d42;--ok:#4cc38a;--ok-soft:#173326;--bad:#ef7b6d;--bad-soft:#3a1f1c;
+  --warn:#e0a84a;--warn-soft:#3a2d16;--shadow:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.35rem;margin:4px 0 2px}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:13px 16px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+button.primary{background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);padding:8px 10px}
+button:disabled{opacity:.45;cursor:default}
+.full{width:100%}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=password],input[type=number],textarea,select{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;margin:10px 0 6px;font-weight:600;font-size:.92rem}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.4rem}
+.stat span{font-size:.78rem;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.vl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.vl:last-child{border-bottom:none}
+.vl .name{flex:1;min-width:0}
+.vl .name div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch{position:relative;width:44px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+span{background:var(--accent)}
+.switch input:checked+span:before{transform:translateX(18px)}
+.q{font-size:1.08rem;font-weight:600;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--line);font-weight:500;margin-bottom:9px;padding:13px 14px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.missed{border-color:var(--ok);border-style:dashed;background:var(--ok-soft)}
+.fb{border-radius:12px;padding:12px 14px;margin:6px 0 14px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)} .fb.info{background:var(--accent-soft)}
+.fb b{display:block;margin-bottom:4px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button{padding:12px 6px;font-size:.9rem}
+.rate .r0{background:var(--bad-soft);color:var(--bad)}
+.rate .r1{background:var(--warn-soft);color:var(--warn)}
+.rate .r2{background:var(--ok-soft);color:var(--ok)}
+.center{text-align:center}
+.big{font-size:2.4rem;font-weight:700;margin:6px 0}
+.err{color:var(--bad);font-size:.9rem;margin-top:8px;min-height:1.2em}
+.lock{max-width:380px;margin:12vh auto 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:9}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/* ================= Konfiguration ================= */
+const EXAM_DATE = "2027-03-01";
+const DATA_URL = "data.enc.json";
+const ITER = 310000;
+const INTERVALS = [0,1,3,7,14,30];          // Tage je Box (Leitner)
+const LS = {blob:"fks_blob",key:"fks_key",prog:"fks_prog",log:"fks_log",set:"fks_set"};
+
+/* ================= Hilfsfunktionen ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const load = (k,d) => {try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save = (k,v) => {try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayNum = (d=new Date()) => Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);
+const today = () => dayNum();
+function hashId(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return "h"+(h>>>0).toString(36)}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function download(name,obj){const blob=new Blob([JSON.stringify(obj)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function readFile(input){return new Promise((res,rej)=>{const f=input.files[0];if(!f)return rej(new Error("Keine Datei gewählt"));const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f)})}
+
+/* ================= Krypto (AES-256-GCM, PBKDF2-SHA256) ================= */
+async function deriveKey(pin,salt,iter){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
+}
+async function decryptBlob(blob,key){
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(blob.iv)},key,unb64(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function encryptObj(obj,key,saltB64,iter){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj)));
+  return {v:1,kdf:"PBKDF2-SHA256",iter,salt:saltB64,iv:b64(iv),ct:b64(ct)};
+}
+
+/* ================= Zustand ================= */
+let BLOB=null, KEY=null, DATA=null, Q=[], QMAP={};
+let PROG=load(LS.prog,{}), LOG=load(LS.log,{}), SET=Object.assign({size:12,newPerDay:8,active:null},load(LS.set,{}));
+let SESSION=null;
+
+function normalize(list){
+  return list.map(q=>{q=Object.assign({},q);if(!q.id)q.id=hashId(q.v+"|"+q.q);if(!q.type)q.type="mc";return q});
+}
+function setData(d){
+  DATA=d; Q=normalize(d.questions||d); QMAP={}; Q.forEach(q=>QMAP[q.id]=q);
+  const vls=[...new Set(Q.map(q=>q.v))].sort((a,b)=>a-b);
+  if(!SET.active){SET.active=vls;save(LS.set,SET)}
+}
+const vlList = () => [...new Set(Q.map(q=>q.v))].sort((a,b)=>a-b);
+const activeQ = () => Q.filter(q=>SET.active.includes(q.v));
+
+/* ================= Start / Entsperren ================= */
+async function boot(){
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+  try{
+    const r=await fetch(DATA_URL,{cache:"no-cache"});
+    if(r.ok){BLOB=await r.json();save(LS.blob,BLOB)}
+  }catch(e){}
+  if(!BLOB)BLOB=load(LS.blob,null);
+  if(!BLOB)return renderSetup();
+  const stored=load(LS.key,null);
+  if(stored&&stored.salt===BLOB.salt){
+    try{
+      KEY=await crypto.subtle.importKey("raw",unb64(stored.k),{name:"AES-GCM"},true,["encrypt","decrypt"]);
+      setData(await decryptBlob(BLOB,KEY));return renderHome();
+    }catch(e){localStorage.removeItem(LS.key)}
+  }
+  renderLock();
+}
+
+function renderLock(){
+  $("#app").innerHTML=`<div class="lock card">
+    <div class="center"><img src="icon-192.png" width="64" height="64" alt="" style="border-radius:14px"></div>
+    <h1 class="center">FKS Lernen</h1>
+    <p class="muted center small">Inhalt ist verschlüsselt. Bitte PIN eingeben.</p>
+    <input id="pin" type="password" inputmode="text" autocomplete="current-password" placeholder="PIN / Passwort">
+    <label class="row small" style="font-weight:500"><span style="flex:none"><input type="checkbox" id="remember" checked></span><span>Auf diesem Gerät merken</span></label>
+    <button class="primary full" id="go">Entsperren</button>
+    <div class="err" id="err"></div></div>`;
+  const go=async()=>{
+    const pin=$("#pin").value; if(!pin)return;
+    $("#go").disabled=true;$("#go").textContent="Prüfe …";$("#err").textContent="";
+    try{
+      KEY=await deriveKey(pin,unb64(BLOB.salt),BLOB.iter||ITER);
+      setData(await decryptBlob(BLOB,KEY));
+      if($("#remember").checked){const raw=await crypto.subtle.exportKey("raw",KEY);save(LS.key,{salt:BLOB.salt,k:b64(raw)})}
+      renderHome();
+    }catch(e){
+      await new Promise(r=>setTimeout(r,600));
+      $("#err").textContent="Falsche PIN.";$("#go").disabled=false;$("#go").textContent="Entsperren";$("#pin").select();
+    }
+  };
+  $("#go").onclick=go; $("#pin").onkeydown=e=>{if(e.key==="Enter")go()}; $("#pin").focus();
+}
+
+function renderSetup(){
+  $("#app").innerHTML=`<div class="lock card">
+    <h1>Einrichtung</h1>
+    <p class="muted small">Es wurde noch keine verschlüsselte Fragendatei gefunden. Wähle die Fragendatei (questions.json) und lege eine PIN fest. Die App verschlüsselt die Fragen und lädt <b>data.enc.json</b> herunter – diese Datei lädst du ins GitHub-Repo hoch.</p>
+    <label>Fragendatei</label><input type="file" id="file" accept=".json,application/json">
+    <label>PIN / Passwort (mind. 6 Zeichen)</label><input id="p1" type="password" autocomplete="new-password">
+    <label>Wiederholen</label><input id="p2" type="password" autocomplete="new-password">
+    <button class="primary full" style="margin-top:14px" id="go">Verschlüsseln</button>
+    <div class="err" id="err"></div></div>`;
+  $("#go").onclick=async()=>{
+    const p1=$("#p1").value,p2=$("#p2").value;
+    if(p1.length<6)return $("#err").textContent="Mindestens 6 Zeichen.";
+    if(p1!==p2)return $("#err").textContent="PINs stimmen nicht überein.";
+    try{
+      const raw=JSON.parse(await readFile($("#file")));
+      const qs=normalize(raw.questions||raw);
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      KEY=await deriveKey(p1,salt,ITER);
+      BLOB=await encryptObj({updated:new Date().toISOString(),questions:qs},KEY,b64(salt),ITER);
+      save(LS.blob,BLOB); download("data.enc.json",BLOB);
+      const k=await crypto.subtle.exportKey("raw",KEY); save(LS.key,{salt:BLOB.salt,k:b64(k)});
+      setData({questions:qs}); renderHome(); toast("data.enc.json heruntergeladen – ins Repo hochladen");
+    }catch(e){$("#err").textContent="Fehler: "+e.message}
+  };
+}
+
+/* ================= Lernlogik ================= */
+function stateOf(id){return PROG[id]||null}
+function isDue(id){const s=PROG[id];return s&&s.due<=today()}
+function mastery(q){const s=PROG[q.id];return s?Math.min(s.b,5)/5:0}
+function newToday(){return (LOG[today()]&&LOG[today()].newc)||0}
+
+function buildDaily(){
+  const pool=activeQ();
+  const due=shuffle(pool.filter(q=>isDue(q.id))).sort((a,b)=>PROG[a.id].due-PROG[b.id].due||PROG[a.id].b-PROG[b.id].b);
+  const fresh=pool.filter(q=>!PROG[q.id]).sort((a,b)=>a.v-b.v);
+  let out=due.slice(0,SET.size);
+  const allowNew=Math.max(0,SET.newPerDay-newToday());
+  // neue Fragen: gleichmäßig über VLs verteilt, ältere VLs zuerst
+  const byVl={};fresh.forEach(q=>(byVl[q.v]=byVl[q.v]||[]).push(q));
+  const newPick=[];const vls=Object.keys(byVl).map(Number);let i=0;
+  while(newPick.length<Math.min(allowNew,SET.size-out.length)&&vls.some(v=>byVl[v].length)){
+    const v=vls[i%vls.length];if(byVl[v].length)newPick.push(byVl[v].shift());i++}
+  out=out.concat(newPick);
+  return shuffle(out);
+}
+function buildWeak(){
+  const pool=activeQ().filter(q=>PROG[q.id]);
+  return shuffle(pool).sort((a,b)=>(PROG[a.id].b-PROG[b.id].b)||((PROG[b.id].w||0)-(PROG[a.id].w||0))).slice(0,SET.size);
+}
+function buildVl(v){return shuffle(Q.filter(q=>q.v===v))}
+function buildExam(){return shuffle(activeQ()).slice(0,30)}
+
+function grade(q,score){ // score: 0 falsch, 1 teilweise, 2 richtig
+  const s=PROG[q.id]||{b:0,due:0,r:0,w:0,n:0};
+  const wasNew=!PROG[q.id];
+  if(score===2){s.b=Math.min(5,s.b+1);s.r++}
+  else if(score===1){s.b=Math.max(1,s.b)}
+  else{s.b=0;s.w++}
+  s.n++; s.last=today();
+  s.due=today()+(score===2?INTERVALS[s.b]:1);
+  PROG[q.id]=s; save(LS.prog,PROG);
+  const L=LOG[today()]||{n:0,r:0,newc:0}; L.n++; if(score===2)L.r++; if(wasNew)L.newc++; LOG[today()]=L; save(LS.log,LOG);
+}
+function streak(){
+  let d=today(),c=0;
+  if(!(LOG[d]&&LOG[d].n>=5))d--; // heute zählt, sobald 5 Fragen beantwortet
+  while(LOG[d]&&LOG[d].n>=5){c++;d--}
+  return c;
+}
+function daysToExam(){const [y,m,dd]=EXAM_DATE.split("-").map(Number);return dayNum(new Date(y,m-1,dd))-today()}
+
+/* ================= Startseite ================= */
+function renderHome(){
+  SESSION=null;
+  const pool=activeQ();
+  const due=pool.filter(q=>isDue(q.id)).length;
+  const fresh=pool.filter(q=>!PROG[q.id]).length;
+  const todayCount=(LOG[today()]&&LOG[today()].n)||0;
+  const daily=Math.min(SET.size,due+Math.min(fresh,Math.max(0,SET.newPerDay-newToday())));
+  const seen=Q.filter(q=>PROG[q.id]).length;
+  const vlTitles={};Q.forEach(q=>{(vlTitles[q.v]=vlTitles[q.v]||{})[q.t]=1});
+  const vlRows=vlList().map(v=>{
+    const qs=Q.filter(q=>q.v===v);const m=qs.reduce((a,q)=>a+mastery(q),0)/qs.length;
+    const on=SET.active.includes(v);
+    return `<div class="vl"><div class="name"><div><b>VL ${String(v).padStart(2,"0")}</b> <span class="muted small">${esc(Object.keys(vlTitles[v]).slice(0,3).join(" · "))}</span></div>
+      <div class="bar" style="margin-top:6px"><i style="width:${Math.round(m*100)}%"></i></div></div>
+      <button class="ghost small" data-vl="${v}" title="Nur diese VL üben">▶</button>
+      <label class="switch"><input type="checkbox" data-act="${v}" ${on?"checked":""}><span></span></label></div>`}).join("");
+  const dte=daysToExam();
+  $("#app").innerHTML=`
+    <div class="top"><div><h1>FKS Lernen</h1><div class="muted small">Flugzeug-Kabinensysteme · Klausur ${dte>0?`in <b>${dte}</b> Tagen`:"heute/vorbei"}</div></div>
+      <button class="ghost" id="settings" aria-label="Einstellungen">⚙︎</button></div>
+    <div class="stats">
+      <div class="stat"><b>${streak()}🔥</b><span>Tage in Folge</span></div>
+      <div class="stat"><b>${todayCount}</b><span>heute beantwortet</span></div>
+      <div class="stat"><b>${seen}/${Q.length}</b><span>Fragen gesehen</span></div>
+    </div>
+    <div class="card">
+      ${daily>0?`<div class="muted small">Tagesrunde</div>
+        <div style="font-size:1.15rem;font-weight:700;margin:2px 0 4px">${daily} Fragen · ca. ${Math.max(3,Math.round(daily*0.6))} Min.</div>
+        <div class="muted small" style="margin-bottom:12px">${Math.min(due,daily)} Wiederholungen · ${Math.max(0,daily-Math.min(due,daily))} neue</div>
+        <button class="primary full" id="daily">Los geht's</button>`
+      :`<div class="center"><div class="big">✓</div><b>Für heute ist alles erledigt.</b><p class="muted small">Morgen geht's weiter. Wenn du Lust hast:</p>
+        <button class="full" id="bonus">Bonusrunde (schwächste Fragen)</button></div>`}
+    </div>
+    <div class="grid2">
+      <button id="weak">Schwachstellen</button>
+      <button id="exam">Probeklausur (30)</button>
+    </div>
+    <h2>Vorlesungen</h2>
+    <div class="card" style="padding:6px 14px">${vlRows}</div>
+    <p class="muted small">Schalter = VL in Tagesrunde & Probeklausur aufnehmen. ▶ = nur diese VL üben.</p>`;
+  $("#settings").onclick=renderSettings;
+  if($("#daily"))$("#daily").onclick=()=>startSession(buildDaily(),"Tagesrunde");
+  if($("#bonus"))$("#bonus").onclick=()=>{const l=buildWeak();l.length?startSession(l,"Bonusrunde"):startSession(buildExam().slice(0,SET.size),"Bonusrunde")};
+  $("#weak").onclick=()=>{const l=buildWeak();if(!l.length)return toast("Noch keine beantworteten Fragen.");startSession(l,"Schwachstellen")};
+  $("#exam").onclick=()=>startSession(buildExam(),"Probeklausur");
+  document.querySelectorAll("[data-vl]").forEach(b=>b.onclick=()=>startSession(buildVl(+b.dataset.vl),"VL "+b.dataset.vl));
+  document.querySelectorAll("[data-act]").forEach(c=>c.onchange=()=>{
+    const v=+c.dataset.act;SET.active=c.checked?[...new Set([...SET.active,v])]:SET.active.filter(x=>x!==v);
+    if(!SET.active.length){SET.active=[v];c.checked=true;toast("Mindestens eine VL muss aktiv sein.")}
+    save(LS.set,SET);renderHome()});
+}
+
+/* ================= Lernrunde ================= */
+function startSession(list,title){
+  if(!list.length)return toast("Keine Fragen verfügbar.");
+  SESSION={list:list.slice(),title,i:0,right:0,total:0,retry:new Set()};
+  renderQuestion();
+}
+function renderQuestion(){
+  const S=SESSION;
+  if(S.i>=S.list.length)return renderDone();
+  const q=S.list[S.i];
+  const pct=Math.round(S.i/S.list.length*100);
+  let body="";
+  if(q.type==="open"){
+    body=`<label class="small muted" style="font-weight:500">Deine Antwort (optional, nur für dich):</label>
+      <textarea id="ans" placeholder="Stichpunkte reichen …"></textarea>
+      <button class="primary full" style="margin-top:12px" id="show">Lösung zeigen</button><div id="sol"></div>`;
+  }else{
+    const order=shuffle(q.o.map((_,i)=>i));
+    body=(q.type==="multi"?`<div class="pill" style="margin-bottom:10px">Mehrere Antworten richtig</div>`:"")+
+      order.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join("")+
+      (q.type==="multi"?`<button class="primary full" id="check" disabled>Prüfen</button>`:"")+`<div id="sol"></div>`;
+  }
+  $("#app").innerHTML=`
+    <div class="top"><button class="ghost" id="quit">✕ Beenden</button><span class="muted small">${S.i+1} / ${S.list.length}</span></div>
+    <div class="bar" style="margin-bottom:16px"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <span class="pill">VL ${String(q.v).padStart(2,"0")} · ${esc(q.t||"")}</span>
+      <div class="q">${esc(q.q)}</div>${body}
+    </div>`;
+  $("#quit").onclick=()=>{S.total?renderDone(true):renderHome()};
+  if(q.type==="open"){
+    $("#show").onclick=()=>{
+      $("#show").remove();
+      $("#sol").innerHTML=`<div class="fb info"><b>Musterlösung</b>${esc(q.m)}</div>
+        <div class="muted small" style="margin-bottom:8px">Wie gut wusstest du es?</div>
+        <div class="rate"><button class="r0" data-s="0">Nicht gewusst</button><button class="r1" data-s="1">Teilweise</button><button class="r2" data-s="2">Gewusst</button></div>`;
+      document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>answer(q,+b.dataset.s));
+      $("#sol").scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+  }else if(q.type==="multi"){
+    const sel=new Set();
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("sel");$("#check").disabled=!sel.size});
+    $("#check").onclick=()=>{$("#check").remove();reveal(q,sel)};
+  }else{
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>reveal(q,new Set([+b.dataset.i])));
+  }
+}
+function reveal(q,sel){
+  const correct=new Set(q.a);
+  const ok=sel.size===correct.size&&[...sel].every(i=>correct.has(i));
+  document.querySelectorAll(".opt").forEach(b=>{
+    const i=+b.dataset.i;b.onclick=null;b.disabled=true;b.style.opacity=1;b.classList.remove("sel");
+    if(correct.has(i))b.classList.add(sel.has(i)?"right":"missed");else if(sel.has(i))b.classList.add("wrong");
+  });
+  $("#sol").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Richtig!":"Leider falsch."}</b>${esc(q.e||"")}</div>
+    <button class="primary full" id="next">Weiter</button>`;
+  $("#next").onclick=()=>answer(q,ok?2:0);
+  $("#sol").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function answer(q,score){
+  const S=SESSION;
+  if(!S.retry.has(q.id)){grade(q,score);S.total++;if(score===2)S.right++;}
+  if(score===0&&!S.retry.has(q.id)&&S.title!=="Probeklausur"){S.retry.add(q.id);S.list.push(q)} // falsch → am Ende nochmal
+  S.i++;renderQuestion();window.scrollTo(0,0);
+}
+function renderDone(aborted){
+  const S=SESSION;const pct=S.total?Math.round(S.right/S.total*100):0;
+  const msg=pct>=85?"Stark!":pct>=60?"Gut dabei.":"Dranbleiben – genau dafür ist Wiederholung da.";
+  $("#app").innerHTML=`<div class="card center" style="margin-top:8vh">
+    <div class="muted small">${esc(S.title)}${aborted?" (abgebrochen)":""}</div>
+    <div class="big">${S.right} / ${S.total}</div><b>${pct} % richtig · ${msg}</b>
+    <p class="muted small">${streak()} 🔥 Tage in Folge${S.title==="Probeklausur"?"":" · falsch beantwortete Fragen kommen morgen wieder"}</p>
+    <button class="primary full" id="home">Zur Übersicht</button></div>`;
+  $("#home").onclick=renderHome;
+}
+
+/* ================= Einstellungen ================= */
+function renderSettings(){
+  $("#app").innerHTML=`
+    <div class="top"><button class="ghost" id="back">← Zurück</button><span></span></div>
+    <h1>Einstellungen</h1>
+    <div class="card">
+      <label>Fragen pro Tagesrunde</label><input type="number" id="size" min="5" max="40" value="${SET.size}">
+      <label>Max. neue Fragen pro Tag</label><input type="number" id="npd" min="0" max="30" value="${SET.newPerDay}">
+      <p class="muted small">Faustregel: bis Januar 10–12 Fragen/Tag mit 5–6 neuen. Ab Mitte Februar ruhig 25–30 und mehr neue.</p>
+      <button class="primary full" id="saveSet">Speichern</button>
+    </div>
+    <h2>Fortschritt (pro Gerät gespeichert)</h2>
+    <div class="card">
+      <p class="muted small" style="margin-top:0">Zum Übertragen auf ein anderes Gerät: exportieren, Datei dort importieren.</p>
+      <div class="grid2"><button id="exp">Exportieren</button><button id="impBtn">Importieren</button></div>
+      <input type="file" id="imp" accept=".json" class="hidden">
+      <button class="ghost full small" id="reset" style="margin-top:8px;color:var(--bad)">Fortschritt zurücksetzen</button>
+    </div>
+    <h2>Neue Vorlesungen hinzufügen</h2>
+    <div class="card">
+      <p class="muted small" style="margin-top:0">Fragendatei (JSON) wählen. Die App fügt sie hinzu, verschlüsselt alles mit deiner aktuellen PIN neu und lädt eine neue <b>data.enc.json</b> herunter → im Repo ersetzen.</p>
+      <input type="file" id="upd" accept=".json">
+      <button class="full" id="updGo" style="margin-top:10px">Hinzufügen & verschlüsseln</button>
+    </div>
+    <h2>Sicherheit</h2>
+    <div class="card">
+      <label>Neue PIN</label><input type="password" id="np1" autocomplete="new-password">
+      <label>Wiederholen</label><input type="password" id="np2" autocomplete="new-password">
+      <button class="full" id="pinGo" style="margin-top:10px">PIN ändern</button>
+      <p class="muted small">Danach die heruntergeladene data.enc.json im Repo ersetzen. Andere Geräte fragen dann die neue PIN ab.</p>
+      <button class="full" id="lock">Sperren & PIN vergessen</button>
+    </div>
+    <p class="muted small center">${Q.length} Fragen · Stand ${esc((DATA&&DATA.updated||"").slice(0,10))}</p>`;
+  $("#back").onclick=renderHome;
+  $("#saveSet").onclick=()=>{SET.size=Math.max(5,Math.min(40,+$("#size").value||12));SET.newPerDay=Math.max(0,Math.min(30,+$("#npd").value||0));save(LS.set,SET);toast("Gespeichert");renderHome()};
+  $("#exp").onclick=()=>download("fks-fortschritt-"+new Date().toISOString().slice(0,10)+".json",{prog:PROG,log:LOG,set:SET});
+  $("#impBtn").onclick=()=>$("#imp").click();
+  $("#imp").onchange=async()=>{try{const d=JSON.parse(await readFile($("#imp")));PROG=d.prog||{};LOG=d.log||{};if(d.set)SET=Object.assign(SET,d.set);save(LS.prog,PROG);save(LS.log,LOG);save(LS.set,SET);toast("Fortschritt importiert");renderHome()}catch(e){toast("Import fehlgeschlagen")}};
+  $("#reset").onclick=()=>{if(confirm("Wirklich den gesamten Lernfortschritt auf diesem Gerät löschen?")){PROG={};LOG={};save(LS.prog,PROG);save(LS.log,LOG);renderHome()}};
+  $("#updGo").onclick=async()=>{
+    try{
+      const raw=JSON.parse(await readFile($("#upd")));const add=normalize(raw.questions||raw);
+      const map={};Q.forEach(q=>map[q.id]=q);add.forEach(q=>map[q.id]=q);
+      const qs=Object.values(map).sort((a,b)=>a.v-b.v);
+      const newData={updated:new Date().toISOString(),questions:qs};
+      BLOB=await encryptObj(newData,KEY,BLOB.salt,BLOB.iter||ITER);save(LS.blob,BLOB);
+      const newVls=[...new Set(add.map(q=>q.v))];SET.active=[...new Set([...SET.active,...newVls])];save(LS.set,SET);
+      setData(newData);download("data.enc.json",BLOB);toast(add.length+" Fragen übernommen – data.enc.json hochladen");renderHome();
+    }catch(e){toast("Fehler: "+e.message)}
+  };
+  $("#pinGo").onclick=async()=>{
+    const p1=$("#np1").value,p2=$("#np2").value;
+    if(p1.length<6)return toast("Mindestens 6 Zeichen");if(p1!==p2)return toast("PINs stimmen nicht überein");
+    const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(p1,salt,ITER);
+    BLOB=await encryptObj({updated:new Date().toISOString(),questions:Q},KEY,b64(salt),ITER);save(LS.blob,BLOB);
+    const k=await crypto.subtle.exportKey("raw",KEY);save(LS.key,{salt:BLOB.salt,k:b64(k)});
+    download("data.enc.json",BLOB);toast("PIN geändert – data.enc.json hochladen");renderHome();
+  };
+  $("#lock").onclick=()=>{localStorage.removeItem(LS.key);KEY=null;DATA=null;Q=[];renderLock()};
+}
+
+boot();
+</script>
+</body>
+</html>
